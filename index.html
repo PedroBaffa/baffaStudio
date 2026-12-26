@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baffa Studio — Tecnologia para pequenos negócios</title>
+<link rel="icon" type="image/png" href="assets/logo_aba.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Coloque os arquivos das fontes na pasta "fonts", ao lado deste HTML */
+@font-face{font-family:"Baffa Titulo";src:local("Helvetica Now Display Bold"),local("HelveticaNowDisplay-Bold"),url("fonts/HelveticaNowDisplay-Bold.woff2") format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Baffa Titulo";src:local("Helvetica Now Text Regular"),local("HelveticaNowText-Regular"),url("fonts/HelveticaNowText-Regular.woff2") format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Baffa Sub";src:local("Object Sans Regular"),local("ObjectSans-Regular"),url("fonts/ObjectSans-Regular.woff2") format("woff2");font-weight:400 900;font-display:swap}
+:root{--title:"Baffa Titulo","Helvetica Neue",Helvetica,Arial,sans-serif;--sub:"Baffa Sub",Inter,system-ui,sans-serif}
+:root{--blue:#004aad;--deep:#004aad;--gray:#d9d9d9;--paper:#d9d9d9;--lime:#d8ff5e;--pad:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--gray);color:var(--deep);font:400 1.02rem/1.55 var(--title);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(2.1rem,5vw,4.2rem);font-stretch:115%;font-weight:800;max-width:18ch}
+header{position:sticky;top:0;z-index:9;height:72px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;background:var(--paper)}
+header img{height:38px;display:block}
+nav{display:flex;gap:32px;font-weight:600;font-size:.94rem}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-block;padding:14px 26px;border-radius:8px;font-weight:700;background:var(--blue);color:#d9d9d9;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #001a4040}
+.btn.lime{background:var(--lime);color:var(--deep)}
+.btn.line{background:none;color:#d9d9d9;box-shadow:inset 0 0 0 2px #d9d9d966}
+
+.hero{min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(40px,7vh,88px) var(--pad) 0;color:#d9d9d9;overflow:hidden;
+ background:linear-gradient(#d9d9d90f 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#d9d9d90f 1px,transparent 1px) 0 0/48px 48px,var(--blue)}
+.hero{position:relative;isolation:isolate}
+.sky{position:absolute;inset:0;z-index:-1;overflow:hidden;container-type:size;pointer-events:none}
+.paper{position:absolute;left:var(--x);top:100%;animation:sobe var(--t) linear var(--d) infinite}
+.paper span{display:block;position:relative;min-width:92px;padding:14px 16px 26px;background:var(--paper);color:var(--deep);font-weight:800;font-size:.85rem;white-space:nowrap;rotate:var(--r);box-shadow:0 12px 24px #00143a55;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);animation:plana 4s ease-in-out var(--d) infinite alternate}
+.paper span::before{content:"";position:absolute;top:0;right:0;border:8px solid #b9c6dc;border-top-color:transparent;border-right-color:transparent}
+.paper span::after{content:"";position:absolute;left:16px;right:16px;bottom:10px;height:8px;border-block:2px solid #004aad40}
+@keyframes sobe{to{translate:0 calc(-100cqh - 120px)}}
+@keyframes plana{from{transform:translateX(-22px) rotate(-10deg) rotateY(-25deg)}to{transform:translateX(22px) rotate(10deg) rotateY(30deg)}}
+.hero h1{font-size:clamp(2.3rem,5.2vw,5rem);font-weight:800;font-stretch:110%;max-width:15ch}
+.hero p{position:relative;font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:50ch;margin:24px 0 32px;color:#d9d9d9}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.word{width:100%;display:block;margin-bottom:-.5vw;fill:var(--gray)}
+.word text{font:700 340px var(--title);letter-spacing:-.04em;text-transform:lowercase}
+
+section{padding:clamp(72px,10vw,140px) var(--pad)}
+.rows{margin-top:56px;border-top:2px solid var(--deep)}
+.row{display:grid;grid-template-columns:1.2fr 1fr auto;gap:24px;align-items:center;padding:36px 16px;border-bottom:2px solid var(--deep);transition:background .25s,color .25s}
+.row h3{font-size:clamp(1.5rem,3vw,2.6rem);font-stretch:115%}
+.row span{font-weight:700}
+.row:hover{background:var(--blue);color:#d9d9d9}
+
+.dark{background:var(--deep);color:#d9d9d9;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.dark p{margin:24px 0 32px;max-width:48ch;color:#d9d9d9}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:32px 24px;border-radius:14px;background:var(--blue)}
+.tile strong{display:block;font-size:1.3rem;line-height:1.2;margin-bottom:8px}
+.tile.wide{grid-column:span 2;background:var(--paper);color:var(--deep)}
+
+.process{background:var(--paper)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px;counter-reset:s}
+.steps li{counter-increment:s;border-top:6px solid var(--blue);padding-top:20px}
+.steps li::before{content:counter(s);display:block;font-size:6rem;font-weight:900;line-height:1;color:var(--blue);margin-bottom:16px}
+.steps h3{font-size:1.4rem;margin-bottom:8px}
+
+footer{background:var(--blue);color:#d9d9d9;padding:clamp(72px,9vw,120px) var(--pad) 32px}
+footer h2{margin-bottom:32px}
+.foot a:hover{text-decoration:underline}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:80px;padding-top:24px;border-top:1px solid #d9d9d940}
+
+@media(max-width:900px){.paper{opacity:.3}.dark,.steps,.row{grid-template-columns:1fr}}
+@media(max-width:640px){nav{display:none}}
+@media(prefers-reduced-motion:reduce){.paper{top:var(--y);animation:none}.paper span{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+.tile{box-shadow:inset 0 0 0 1px #d9d9d966}
+header,.process{border-bottom:1px solid #004aad33}
+.paper span{box-shadow:0 12px 24px #00143a80}
+body{text-transform:lowercase}
+h1,h2,h3,h1+p,h2+p,.tile strong{font-stretch:normal}
+h3,h1+p,h2+p,.tile strong{font-family:var(--sub);text-transform:uppercase;letter-spacing:.04em}
+h1+p,h2+p{font-size:1rem}
+.row h3{font-size:clamp(1.3rem,2.4vw,2rem)}
+.steps h3,.tile strong{font-size:1.1rem}
+</style>
+</head>
+<body>
+<header>
+  <a href="#topo"><img src="assets/baffa.png" alt="Baffa Studio"></a>
+  <nav aria-label="Navegação principal"><a href="#solucoes">Como ajudo</a><a href="#operacao">Clientes</a><a href="#processo">Processo</a></nav>
+  <a class="btn" href="https://wa.me/5511946819306" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main id="topo">
+  <div class="hero">
+    <div class="sky" aria-hidden="true">
+      <div class="paper" style="--x:52%;--y:12%;--t:15s;--d:0s;--r:-8deg"><span>Site</span></div>
+      <div class="paper" style="--x:68%;--y:58%;--t:19s;--d:-4s;--r:10deg"><span>PDV</span></div>
+      <div class="paper" style="--x:83%;--y:22%;--t:17s;--d:-11s;--r:-6deg"><span>Estoque</span></div>
+      <div class="paper" style="--x:60%;--y:78%;--t:21s;--d:-15s;--r:7deg"><span>Landing page</span></div>
+      <div class="paper" style="--x:90%;--y:66%;--t:16s;--d:-7s;--r:12deg"><span>Catálogo</span></div>
+      <div class="paper" style="--x:75%;--y:8%;--t:23s;--d:-19s;--r:-11deg"><span>Sistemas</span></div>
+      <div class="paper" style="--x:55%;--y:42%;--t:18s;--d:-9s;--r:9deg"><span>Vendas</span></div>
+      <div class="paper" style="--x:80%;--y:44%;--t:20s;--d:-2s;--r:-9deg"><span>Relatórios</span></div>
+      <div class="paper" style="--x:66%;--y:30%;--t:22s;--d:-13s;--r:6deg"><span>Automação</span></div>
+    </div>
+    <div class="hero-top">
+      <h1>Tecnologia sob medida para o seu negócio</h1>
+      <p>Você conta o que está travando e eu ajudo a resolver com tecnologia. Já são dezenas de clientes atendidos.</p>
+      <div class="actions">
+        <a class="btn lime" href="https://wa.me/5511946819306" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn line" href="#solucoes">Como posso ajudar</a>
+      </div>
+    </div>
+    <svg class="word" viewBox="0 0 1000 255" aria-hidden="true"><text x="0" y="250" textLength="1000" lengthAdjust="spacingAndGlyphs">baffa</text></svg>
+  </div>
+
+  <section id="solucoes">
+    <h2>Como posso ajudar o seu negócio</h2>
+    <div class="rows">
+      <article class="row"><h3>Quero ser encontrado</h3><p>Uma presença online que passa confiança e traz contato, seja um site, um catálogo ou outra ideia.</p><span>Presença</span></article>
+      <article class="row"><h3>Quero organizar a casa</h3><p>Tirar o controle do papel e da memória, para saber o que entra, o que sai e o que falta.</p><span>Organização</span></article>
+      <article class="row"><h3>Quero ganhar tempo</h3><p>Automatizar tarefas repetidas e simplificar o atendimento e as vendas do dia a dia.</p><span>Rotina</span></article>
+      <article class="row"><h3>Tenho outra ideia</h3><p>Se não está nesta lista, me conta mesmo assim. A gente pensa junto no melhor caminho.</p><span>E muito mais</span></article>
+    </div>
+  </section>
+
+  <section id="operacao" class="dark">
+    <div>
+      <h2>Dezenas de clientes já atendidos</h2>
+      <p>Cada negócio funciona de um jeito. Por isso eu começo ouvindo e só depois proponho a solução.</p>
+      <a class="btn lime" href="https://wa.me/5511946819306" target="_blank" rel="noopener">Pedir diagnóstico no WhatsApp</a>
+    </div>
+    <div class="tiles">
+      <div class="tile"><strong>Sob medida</strong>A solução se adapta à sua rotina.</div>
+      <div class="tile"><strong>Aos poucos</strong>Comece pelo essencial e amplie quando fizer sentido.</div>
+      <div class="tile wide"><strong>Acompanhamento de perto</strong>Você fala direto comigo, do primeiro contato à entrega.</div>
+    </div>
+  </section>
+
+  <section id="processo" class="process">
+    <h2>Como trabalhamos</h2>
+    <ol class="steps">
+      <li><h3>Conversa e diagnóstico</h3><p>Entendo como o seu negócio funciona e onde ele trava hoje.</p></li>
+      <li><h3>Desenho e validação</h3><p>Mostro a proposta e ajustamos juntos antes de construir.</p></li>
+      <li><h3>Implantação e suporte</h3><p>Coloco a solução para funcionar e acompanho de perto.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <h2>Vamos organizar o seu negócio?</h2>
+  <a class="btn lime" href="https://wa.me/5511946819306" target="_blank" rel="noopener">Solicitar orçamento</a>
+  <div class="foot"><span>Baffa Studio, tecnologia e sistemas</span><span><a href="mailto:pedro2004baffa@gmail.com">pedro2004baffa@gmail.com</a></span><span><a href="https://wa.me/5511946819306" target="_blank" rel="noopener">(11) 94681-9306</a></span><span>Instagram: @baffastudio</span></div>
+</footer>
+</body>
+</html>
